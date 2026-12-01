@@ -13,5 +13,5 @@ Singleton {
 
     readonly property string font:   "JetBrains Mono"
     readonly property int fontSize:  11
-    readonly property int barHeight: 30
+    readonly property int barHeight: 36
 }
