@@ -59,6 +59,7 @@ local btop = "kitty -e btop"
 local yazi = "kitty -e yazi"
 local calc = "kitty -e /home/goober/Solar-Calc/main"
 local neovim = "kitty -e nvim"
+local balenaetcher = "cd /home/goober/Downloads/balenaEtcher-linux-x64/ && ./balena-etcher"
 
 -------------------
 ---- AUTOSTART ----
@@ -70,13 +71,8 @@ local neovim = "kitty -e nvim"
 -- Or execute your favorite apps at launch like this:
 --
  hl.on("hyprland.start", function ()
-   hl.exec_cmd(terminal)
    hl.exec_cmd("nm-applet")
-   hl.exec_cmd("systemctl --user start hyprpolkitagent")
-   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP PATH")
    hl.exec_cmd("qs & hyprpaper")
-   hl.exec_cmd("wl-paste --type text --watch cliphist store & wl-paste --type image --watch cliphist store")
-   hl.exec_cmd("udiskie & udisks2")
  end)
 
 
@@ -86,9 +82,10 @@ local neovim = "kitty -e nvim"
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-
+hl.env("HYPRCURSOR_THEME", "miku-cursor-linux")
+hl.env("HYPRCURSOR_SIZE", "70")
+hl.env("XCURSOR_THEME", "miku-cursor-linux")
+hl.env("XCURSOR_SIZE", "70")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -300,7 +297,8 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(steam))
 hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(lutris))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lmms))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(btop))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(btop))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(balenaetcher))
 hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd(yazi))
 hl.bind(mainMod .. " + S + C", hl.dsp.exec_cmd(calc))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenie))
