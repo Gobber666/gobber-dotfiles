@@ -1,0 +1,123 @@
+
+[global]
+    ### Display ###
+    monitor = 0
+    follow = mouse
+
+    ### Geometry ###
+    width = (280, 380)
+    height = (0, 220)
+    origin = top-right
+    offset = (18, 52)          # clears a top bar; tweak to your bar height
+    scale = 0
+    notification_limit = 5
+    gap_size = 8
+
+    ### Progress bar ###
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 340
+    progress_bar_corner_radius = 0
+    highlight = "#00f0ff"
+
+    ### Look ###
+    transparency = 0
+    separator_height = 1
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+    frame_width = 2
+    frame_color = "#00e5ff"
+    separator_color = frame
+    corner_radius = 0          # hard edges = techno; set 4 for softer
+    sort = yes
+    idle_threshold = 120
+
+    ### Text ###
+    font = JetBrainsMono Nerd Font 10
+    line_height = 2
+    markup = full
+    format = "<span foreground='#00f0ff' font_weight='bold' letter_spacing='1024'>▌ %a</span>\n<b>%s</b>\n<span foreground='#7fdbe6'>%b</span>"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+
+    ### Icons ###
+    enable_recursive_icon_lookup = true
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    icon_corner_radius = 0
+
+    ### History ###
+    sticky_history = yes
+    history_length = 30
+
+    ### Misc ###
+    dmenu = /usr/bin/rofi -dmenu -p dunst
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    ignore_dbusclose = false
+
+    ### Mouse ###
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[experimental]
+    per_monitor_dpi = false
+
+# URGENCY LEVELS
+
+[urgency_low]
+    background = "#05090cee"
+    foreground = "#8fbcc4"
+    frame_color = "#00606b"
+    highlight = "#00a8b5"
+    timeout = 4
+
+[urgency_normal]
+    background = "#030608ee"
+    foreground = "#d8faff"
+    frame_color = "#00e5ff"
+    highlight = "#00f0ff"
+    timeout = 6
+
+[urgency_critical]
+    background = "#0a0306f2"
+    foreground = "#ffffff"
+    frame_color = "#ff2b6e"
+    highlight = "#ff2b6e"
+    format = "<span foreground='#ff2b6e' font_weight='bold' letter_spacing='1024'>▌ ALERT // %a</span>\n<b>%s</b>\n%b"
+    timeout = 0
+
+# PER-APP RULES
+
+# Volume / brightness OSD-style popups (send with -h string:x-dunst-stack-tag:osd)
+[osd]
+    stack_tag = osd
+    format = "<span foreground='#00f0ff' font_weight='bold'>▌ %s</span>"
+    timeout = 2
+    history_ignore = yes
+
+[flameshot]
+    appname = flameshot
+    format = "<span foreground='#00f0ff' font_weight='bold'>▌ CAPTURE</span>\n%b"
+    timeout = 3
+
+[spotify]
+    appname = hyprshot
+    format = "<span foreground='#00f0ff' font_weight='bold'>▌ NOW PLAYING</span>\n<b>%s</b>\n<span foreground='#7fdbe6'>%b</span>"
+    timeout = 5
+
+[play_sound]
+    script = "/usr/local/bin/alert"
